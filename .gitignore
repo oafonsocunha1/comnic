@@ -1,0 +1,19 @@
+# mídia e fontes (repositório público)
+*.mp4
+*.mov
+*.MOV
+*.mkv
+*.wav
+*.otf
+*.ttf
+# segredos
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+# instalados e gerados
+node_modules/
+__pycache__/
+*.log
+*.mbtree

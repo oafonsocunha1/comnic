@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+process.argv[2]);await p.waitForTimeout(500);
+console.log(await p.locator('.prz').evaluateAll(a=>a.slice(0,8).map(x=>x.textContent)));
+const t=p.locator('.task').filter({hasText:'Postar'}).first();await t.locator('[data-edit]').click();await p.waitForTimeout(200);
+const f=p.locator('.edit').first();console.log('posta?',await f.getAttribute('class'));
+await f.locator('[data-fld=hora]').fill('18:00');await f.locator('[data-fld=criar]').fill('2026-12-16');
+await f.screenshot({path:'pz-edit.png'});
+await f.locator('[data-save]').click();await p.waitForTimeout(300);
+console.log(await p.locator('.prz').evaluateAll(a=>a.slice(0,8).map(x=>x.textContent)));
+console.log('errs',errs);await b.close()})();

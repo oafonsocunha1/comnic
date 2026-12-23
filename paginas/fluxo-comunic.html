@@ -1,0 +1,168 @@
+<title>Fluxo ComuNIC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: painel de operação — fluxo em 6 etapas no topo, depois diagnóstico (bom / atenção) e próximos passos */
+:root{
+  --bg:#f6f7f2; --surface:#ffffff; --fg:#1c2116; --muted:#5d6553; --line:#dfe3d6;
+  --accent:#6f9a00; --accent-soft:#eef5d9;
+  --ok:#2f8a4a; --ok-soft:#e3f3e7; --warn:#b26a00; --warn-soft:#fbefdc; --bad:#b8362b; --bad-soft:#f9e3e0;
+  --display:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13160f; --surface:#1b1f16; --fg:#e8ecdf; --muted:#a2aa95; --line:#2f3528;
+  --accent:#b6e33a; --accent-soft:#26301a;
+  --ok:#6fd08a; --ok-soft:#1c2e21; --warn:#f0b354; --warn-soft:#33281a; --bad:#f08a7f; --bad-soft:#3a1f1c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13160f; --surface:#1b1f16; --fg:#e8ecdf; --muted:#a2aa95; --line:#2f3528;
+  --accent:#b6e33a; --accent-soft:#26301a;
+  --ok:#6fd08a; --ok-soft:#1c2e21; --warn:#f0b354; --warn-soft:#33281a; --bad:#f08a7f; --bad-soft:#3a1f1c; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800}
+h2{font-size:22px;font-weight:700}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header{display:grid;gap:10px}
+header .lead{color:var(--muted);max-width:62ch}
+.motto{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.04em;background:var(--accent-soft);color:var(--fg);padding:6px 12px;border-radius:999px;width:fit-content}
+section{display:grid;gap:16px}
+.sub{color:var(--muted);max-width:65ch}
+
+/* fluxo */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:step}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:8px;align-content:start;position:relative;min-width:0}
+.step .n{font-family:var(--display);font-weight:800;font-size:13px;color:var(--muted)}
+.step .tool{font-size:12.5px;color:var(--muted)}
+.step p{font-size:13.5px}
+.step.ok{border-top:3px solid var(--ok)} .step.warn{border-top:3px solid var(--warn)} .step.bad{border-top:3px solid var(--bad)}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;width:fit-content}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.bad{background:var(--bad-soft);color:var(--bad)}
+@media (max-width:900px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+
+/* tabela contas */
+.tablebox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:right} th.num{text-align:right}
+.handle{font-weight:600}
+
+/* diagnostico */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.list li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:6px}
+.dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)} .dot.bad{background:var(--bad)}
+.list b{font-weight:600}
+.list span.d{display:block;color:var(--muted);font-size:13.5px}
+
+/* principios */
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.principles{grid-template-columns:1fr}}
+.pr{border-left:3px solid var(--accent);padding:4px 0 4px 14px;display:grid;gap:4px}
+.pr p{color:var(--muted);font-size:14px}
+
+/* proximos */
+.next{counter-reset:n;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.next li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.next li::before{content:counter(n);font-family:var(--display);font-weight:800;color:var(--accent);font-size:18px;line-height:1.3}
+.next span{display:block;color:var(--muted);font-size:13.5px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+a{color:var(--accent)}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">ComuNIC · retrato em 23/11/2026</span>
+    <h1>Como a comunicação está fluindo</h1>
+    <p class="lead">Um retrato do sistema de comunicação de hoje: da planilha ao post publicado. Mostra o que já roda bem e o que ainda trava. A régua é a de sempre: Jesus no centro e uma logística limpa, para a criatividade ter espaço.</p>
+    <span class="motto">☝🏼 Nunca perca Jesus de vista · Hb 12:2</span>
+  </header>
+
+  <section>
+    <h2>O fluxo, etapa por etapa</h2>
+    <p class="sub">Cada post passa por estas seis etapas, nesta ordem. A cor no topo do cartão mostra a saúde da etapa hoje.</p>
+    <div class="flow">
+      <div class="step ok"><span class="n">1 · Planejar</span><h3>Planilha DEMANDAS</h3><span class="tool">Organização Afonso</span><p>É a fonte da verdade. Cada linha é um post, com data, canal e formato.</p><span class="chip ok">Funcionando</span></div>
+      <div class="step warn"><span class="n">2 · Criar</span><h3>Canva + CapCut</h3><span class="tool">Eventos [Criar] na agenda</span><p>Prazo de produção dois dias antes da publicação. Hoje há 9 criações vencidas.</p><span class="chip warn">Acumulando</span></div>
+      <div class="step ok"><span class="n">3 · Publicar</span><h3>Instagram</h3><span class="tool">Agenda ComNic: horário do post</span><p>Agenda e planilha voltaram a bater hoje (15 eventos criados ou corrigidos).</p><span class="chip ok">Sincronizado</span></div>
+      <div class="step bad"><span class="n">4 · Distribuir</span><h3>TikTok · Shorts · Facebook</h3><span class="tool">Aba DISTRIBUIÇÃO</span><p>No TikTok está andando. Dos 9 Shorts, nenhum foi publicado: estão todos pendentes.</p><span class="chip bad">Travado no YouTube</span></div>
+      <div class="step warn"><span class="n">5 · Registrar</span><h3>Status + HISTÓRICO</h3><span class="tool">Marcar "Postado"</span><p>Alguns posts saem sem estar na planilha, e o histórico fica furado.</p><span class="chip warn">Com lacunas</span></div>
+      <div class="step ok"><span class="n">6 · Cobrar</span><h3>Checagem das 7h47</h3><span class="tool">Todo dia, nesta conversa</span><p>Atrasados, o que vence hoje e divergências entre agenda e planilha.</p><span class="chip ok">Ativo a partir de 24/11</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>As frentes</h2>
+    <p class="sub">Os números vêm da aba CONTAS. "Visível para mim" diz se eu consigo conferir sozinho, pelo Meta, o que foi postado.</p>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Conta</th><th class="num">Planejados</th><th class="num">Postados</th><th>Próximo</th><th>Visível para mim</th><th>Leitura</th></tr></thead>
+        <tbody>
+          <tr><td class="handle">@nic.sede</td><td class="num">35</td><td class="num">57</td><td>23/11</td><td><span class="chip ok">Sim</span></td><td>Ritmo forte e constante</td></tr>
+          <tr><td class="handle">@cnct.sede</td><td class="num">21</td><td class="num">15</td><td>25/11</td><td><span class="chip ok">Sim</span></td><td>Bom volume; os Reels engajam bem</td></tr>
+          <tr><td class="handle">@cnct.rocket</td><td class="num">6</td><td class="num">1</td><td>01/12</td><td><span class="chip warn">Não</span></td><td>Já tem a sequência de eventos (Blackout e RCKT Camp) montada</td></tr>
+          <tr><td class="handle">@cnct.burn</td><td class="num">0</td><td class="num">1</td><td>—</td><td><span class="chip warn">Não</span></td><td><b>Parada.</b> Precisa de uma linha mínima</td></tr>
+          <tr><td class="handle">@criarenicjdamerica</td><td class="num">2</td><td class="num">1</td><td>25/11</td><td><span class="chip warn">Não</span></td><td>Só referências por enquanto</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Diagnóstico</h2>
+    <div class="cols">
+      <div class="panel">
+        <h3>O que está legal</h3>
+        <ul class="list">
+          <li><i class="dot ok"></i><div><b>Uma fonte da verdade</b><span class="d">Planilha com ID por linha, histórico e content board. Isso é logística de agência de verdade.</span></div></li>
+          <li><i class="dot ok"></i><div><b>Criar separado de publicar</b><span class="d">Cada post tem prazo de produção e horário de publicação. Isso evita fazer tudo correndo no dia.</span></div></li>
+          <li><i class="dot ok"></i><div><b>Funil de evento</b><span class="d">Chamada → lembrete → é hoje → recap, já aplicado ao Rocket, ao Natal e ao Celebrando 2027.</span></div></li>
+          <li><i class="dot ok"></i><div><b>Um culto rende várias peças</b><span class="d">Rotinas HUB e HERO, mais a aba DISTRIBUIÇÃO. É exatamente a lógica que a ProChurch ensina.</span></div></li>
+          <li><i class="dot ok"></i><div><b>Jesus nas legendas</b><span class="d">Ex.: o Worship Night com Atos 4:31. Isso fala de Deus agindo, não só divulga a agenda.</span></div></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>O que não está</h3>
+        <ul class="list">
+          <li><i class="dot bad"></i><div><b>Shorts parados</b><span class="d">9 vídeos marcados como pendentes no YouTube Shorts. É alcance de graça que está ficando na mesa.</span></div></li>
+          <li><i class="dot bad"></i><div><b>Nada planejado para o Advento</b><span class="d">O Advento começa domingo, 29/11, e a primeira peça de Natal só sai em 14/12.</span></div></li>
+          <li><i class="dot warn"></i><div><b>10 posts ainda são só "(referência)"</b><span class="d">Têm data, mas não têm ideia definida. É onde a semana costuma travar.</span></div></li>
+          <li><i class="dot warn"></i><div><b>9 criações vencidas hoje</b><span class="d">Os prazos de [Criar] estão acumulando para uma pessoa só.</span></div></li>
+          <li><i class="dot warn"></i><div><b>Posts fora da planilha</b><span class="d">Ex.: o Reels "Faltam 8 dias" (espetáculo, 20/11) na CNCT. Saiu, mas não ficou registrado.</span></div></li>
+          <li><i class="dot warn"></i><div><b>Burn sem conteúdo, e três contas que eu não consigo ver</b><span class="d">Rocket, Burn e Criare não estão ligadas ao Meta, então só confiro pelo que estiver na planilha.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A régua da logística</h2>
+    <p class="sub">Inspirada na ProChurch, com o nosso DNA: o ponto de partida é sempre a Palavra pregada no domingo.</p>
+    <div class="principles">
+      <div class="pr"><h3>Um culto, dez peças</h3><p>A mensagem de domingo é a peça principal. Dela saem os cortes, a frase, o carrossel, o devocional e os Shorts.</p></div>
+      <div class="pr"><h3>Se não está na planilha, não existe</h3><p>Todo post entra antes de sair. Depois de publicado, vira "Postado" no mesmo dia.</p></div>
+      <div class="pr"><h3>Ritmo antes de volume</h3><p>Constância por conta, sem picos. Melhor três posts por semana sempre do que dez num mês e zero no outro.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Próximos passos</h2>
+    <ol class="next">
+      <li><div><b>Hoje, 19h: Reels "A presença que muda a minha história"</b><span>O roteiro já está pronto. Se quiser que eu faça o corte, me manda o arquivo do vídeo.</span></div></li>
+      <li><div><b>Série do Advento: "Emanuel, Deus conosco"</b><span>Quatro domingos (29/11, 06/12, 13/12 e 20/12), ligando a presença de Êxodo 33 a Jesus.</span></div></li>
+      <li><div><b>Mutirão dos Shorts</b><span>Publicar os 9 pendentes, um por dia, aproveitando as legendas que já estão escritas.</span></div></li>
+      <li><div><b>Transformar as "(referência)" em ideias</b><span>Eu proponho um conceito para cada uma, e você só aprova.</span></div></li>
+      <li><div><b>Linha mínima para a Burn</b><span>Um corte de mensagem e um story de convite por semana.</span></div></li>
+    </ol>
+  </section>
+
+  <footer>Fontes: planilha <a href="#" target="_blank" rel="noopener">Organização Afonso</a>, agenda ComNic e Instagram (@nic.sede e @cnct.sede via Meta), lidos em 23/11/2026. Este é um retrato do dia; o acompanhamento contínuo acontece na checagem das 7h47.</footer>
+</div>

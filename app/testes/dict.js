@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(()=>{let fin,st,act=false;window.claude={use:async n=>n==='dictation'?{start:async()=>{act=true;st({state:'listening'});setTimeout(()=>{fin({text:' trend de natal com luzes'});act=false;st({state:'idle',reason:'stopped'})},200)},stop:async()=>{},active:()=>act,onFinal:f=>fin=f,onPartial:()=>{},onState:f=>st=f}:null}});
+await p.goto('file://'+process.argv[2]);await p.waitForTimeout(800);
+console.log('mics visible',await p.locator('.mic:visible').count());
+await p.evaluate(()=>{document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelectorAll('[hidden]').forEach(h=>h.hidden=false)});const x=p.locator('textarea[data-recado]');console.log('recados',await x.count());await x.first().scrollIntoViewIfNeeded();
+const btn=p.locator('textarea[data-recado]').first().locator('xpath=..').locator('.mic');await btn.click();await p.waitForTimeout(600);
+console.log('recado:',await p.locator('textarea[data-recado]').first().inputValue());
+console.log('info:',await p.evaluate(()=>localStorage.getItem('cn-info')).then(s=>(s||'').match(/recado[^,}]*/g)));
+console.log('tags:',await p.locator('a[href*="explore/tags"]').evaluateAll(a=>a.slice(0,6).map(x=>x.textContent)));
+console.log('errs',errs);await b.close()})();

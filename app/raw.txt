@@ -1,0 +1,112 @@
+const RAW=`2026-12-16||Prédio locado: Escola Objetivo|Prédio|predio|
+2026-12-20||Culto Especial de Natal|NIC|grande|19h
+2026-12-31||Celebrando 2027|NIC|grande|20h
+2027-01-03||Santa Ceia|NIC|simples|
+2027-01-11|2027-01-17|Campanha 7 Dias de Joelhos|NIC|grande|
+2027-01-28||Aviva Líderes|Liderança|lider|19h30
+2027-02-01||Reunião de Empreendedores|Empreendedores|simples|
+2027-02-03||Nossa Escola: início do Módulo 2 e retorno das aulas|Escola|simples|
+2027-02-04||Retorno das reuniões de GAs|GAs|simples|
+2027-02-07||Santa Ceia|NIC|simples|
+2027-02-07||Batismo|NIC|batismo|
+2027-02-08||Culto de Homens|Homens|culto|
+2027-02-13||Culto Pais e Filhos|NIC|culto|
+2027-02-14||Imersão para Supervisão|Liderança|lider|
+2027-02-15||Culto de Casais|Casais|culto|
+2027-02-19|2027-02-21|Campa CRIARE (ministério infantil)|Criare|grande|
+2027-02-19|2027-02-21|Reunião de Pastores – Global|NIC|interno|
+2027-02-22||Culto de Mulheres|Mulheres|culto|
+2027-03-01||Reunião de Empreendedores|Empreendedores|simples|
+2027-03-07||Santa Ceia|NIC|simples|
+2027-03-08||Culto de Homens|Homens|culto|
+2027-03-15||Culto de Casais|Casais|culto|
+2027-03-17||Nossa Escola: início do Módulo 1|Escola|simples|
+2027-03-19|2027-03-20|Conferência Regional de Liderança|Liderança|lider|
+2027-03-28|2027-05-02|1ª Série de Mensagens (6 domingos)|NIC|serie|
+2027-03-29||Culto de Mulheres|Mulheres|culto|
+2027-04-04||Santa Ceia|NIC|simples|
+2027-04-05||Reunião de Empreendedores|Empreendedores|simples|
+2027-04-09|2027-04-11|Encontro com Deus – Homens|Homens|encontro|
+2027-04-12||Culto de Homens|Homens|culto|
+2027-04-16|2027-04-18|Encontro com Deus – Mulheres|Mulheres|encontro|
+2027-04-19||Culto de Casais|Casais|culto|
+2027-04-22|2027-04-25|Acampamento Connect|CNCT|grande|
+2027-04-26||Culto de Mulheres|Mulheres|culto|
+2027-05-01||Nossa Escola: imersão com os professores|Escola|interno|
+2027-05-02||Santa Ceia|NIC|simples|
+2027-05-02||Batismo|NIC|batismo|
+2027-05-03||Reunião de Empreendedores|Empreendedores|simples|
+2027-05-08||Culto Pais e Filhos|NIC|culto|
+2027-05-09||Dia das Mães|NIC|culto|
+2027-05-10||Culto de Homens|Homens|culto|
+2027-05-15||Congresso Regional de Mulheres|Mulheres|encontro|
+2027-05-16||Reunião de Liderança|Liderança|lider|
+2027-05-17||Culto de Casais|Casais|culto|
+2027-05-28|2027-05-30|Reunião de Pastores – Global|NIC|interno|
+2027-05-31||Culto de Mulheres|Mulheres|culto|
+2027-06-06||Santa Ceia|NIC|simples|
+2027-06-07||Reunião de Empreendedores|Empreendedores|simples|
+2027-06-13||Reunião de Liderança|Liderança|lider|
+2027-06-14||Culto de Homens|Homens|culto|
+2027-06-18|2027-06-20|Encontro Anual de Casais|Casais|encontro|
+2027-06-21||Culto de Casais|Casais|culto|
+2027-06-28||Culto de Mulheres|Mulheres|culto|
+2027-07-02|2027-07-04|Encontro com Deus – Moças|Encontros|encontro|
+2027-07-04||Santa Ceia|NIC|simples|
+2027-07-05||Reunião de Empreendedores|Empreendedores|simples|
+2027-07-11||Reunião de Liderança|Liderança|lider|
+2027-07-12||Culto de Homens|Homens|culto|
+2027-07-14||Nossa Escola: jantar de formatura|Escola|simples|
+2027-07-18||Nossa Escola: diplomação|Escola|culto|
+2027-07-19||Culto de Casais|Casais|culto|
+2027-07-23|2027-07-25|Encontro com Deus – Rapazes|Encontros|encontro|
+2027-07-26||Culto de Mulheres|Mulheres|culto|
+2027-08-01||Santa Ceia|NIC|simples|
+2027-08-01||Batismo|NIC|batismo|
+2027-08-02||Reunião de Empreendedores|Empreendedores|simples|
+2027-08-04||Retorno das aulas|Escola|simples|
+2027-08-07||Culto Pais e Filhos|NIC|culto|
+2027-08-08||Dia dos Pais|NIC|culto|
+2027-08-09||Culto de Homens|Homens|culto|
+2027-08-11||Nossa Escola: início do Módulo 1|Escola|simples|
+2027-08-13|2027-08-15|Encontro com Deus – Homens|Homens|encontro|
+2027-08-15||Reunião de Liderança|Liderança|lider|
+2027-08-16||Culto de Casais|Casais|culto|
+2027-08-20|2027-08-22|Conferência Connect|CNCT|grande|
+2027-08-27|2027-08-29|Reunião de Pastores – Global|NIC|interno|
+2027-08-29|2027-10-03|2ª Série de Mensagens (6 domingos)|NIC|serie|
+2027-08-30||Culto de Mulheres|Mulheres|culto|
+2027-09-03|2027-09-05|Encontro com Deus – Mulheres|Mulheres|encontro|
+2027-09-05||Santa Ceia|NIC|simples|
+2027-09-06||Reunião de Empreendedores|Empreendedores|simples|
+2027-09-12||Reunião de Liderança|Liderança|lider|
+2027-09-13||Culto de Homens|Homens|culto|
+2027-09-18||Congresso Regional Anual de Homens|Homens|encontro|
+2027-09-20||Culto de Casais|Casais|culto|
+2027-09-24|2027-09-26|Encontro com Deus – Moças|Encontros|encontro|
+2027-09-26||Unção de Novos Líderes|Liderança|culto|
+2027-09-27||Culto de Mulheres|Mulheres|culto|
+2027-10-03||Santa Ceia|NIC|simples|
+2027-10-04||Reunião de Empreendedores|Empreendedores|simples|
+2027-10-08|2027-10-10|Encontro com Deus – Rapazes|Encontros|encontro|
+2027-10-10||Reunião de Liderança|Liderança|lider|
+2027-10-10||Culto especial com participação das crianças|Criare|culto|
+2027-10-11||Culto de Homens|Homens|culto|
+2027-10-12||Evento Criare|Criare|grande|
+2027-10-16||Café do Ministério de Mulheres|Mulheres|culto|
+2027-10-18||Culto de Casais|Casais|culto|
+2027-10-19|2027-10-23|VGM PB|NIC|interno|
+2027-10-25||Culto de Mulheres|Mulheres|culto|
+2027-11-01||Reunião de Empreendedores|Empreendedores|simples|
+2027-11-07||Santa Ceia|NIC|simples|
+2027-11-07||Batismo|NIC|batismo|
+2027-11-08||Culto de Homens|Homens|culto|
+2027-11-13||Culto Pais e Filhos|NIC|culto|
+2027-11-15||Culto de Casais|Casais|culto|
+2027-11-19|2027-11-21|Conferência NIC Global|NIC|grande|
+2027-11-27||Espetáculo Anual de Artes|NIC|grande|
+2027-11-29||Culto de Mulheres|Mulheres|culto|
+2027-12-01||NIC Gala – Voluntários|NIC|grande|
+2027-12-05||Santa Ceia|NIC|simples|
+2027-12-19||Culto Especial de Natal|NIC|grande|
+2027-12-31||Culto da Virada – Celebrando 2028|NIC|grande|`;

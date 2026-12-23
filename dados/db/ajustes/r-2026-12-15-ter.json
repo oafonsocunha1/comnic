@@ -1,0 +1,16 @@
+{
+  "canais": [
+    "Instagram NIC"
+  ],
+  "del": true,
+  "due": "2026-12-15",
+  "fmt": "Feed + Stories",
+  "fmts": [
+    "Feed",
+    "Stories",
+    "WhatsApp"
+  ],
+  "hora": "18:40",
+  "lab": "Culto Especial de Natal",
+  "status": "Programado"
+}
